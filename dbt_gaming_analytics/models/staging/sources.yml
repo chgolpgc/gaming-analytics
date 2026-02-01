@@ -1,0 +1,10 @@
+sources:
+  - name: game_logs
+    database: gm_raw_data
+    schema: raw
+    tables:
+      - name: game_events_logs
+        description: "Raw events logs. Daily database snapshot."
+      - name: game_purchases_logs
+        description: "Raw purchases logs in-game. Daily database snapshot."
+        
