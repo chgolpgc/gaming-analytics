@@ -33,8 +33,12 @@ models:
   dbt_gaming_analytics:
     # Config indicated by + and applies to all files under models/example/
     staging:
-      +materialized: table
-      +schema: staging
+      staging:
+        +materialized: table
+        +schema: staging
+      curated:
+        +materialized: table
+        +schema: curated
     marts:
       +materialized: view
       +schema: marts
