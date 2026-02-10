@@ -20,7 +20,7 @@ WITH source AS (
     FROM {{source('game_logs','game_events_logs')}}
 
         {% if is_incremental() %}
-      WHERE event_time >= dateadd(DAY, -2, (SELECT MAX(event_time) FROM {{ this }}))
+      WHERE event_ingestion_timestamp >= dateadd(DAY, -2, (SELECT MAX(event_ingestion_timestamp) FROM {{ this }}))
         {% endif %}
 ),
 deduplicated_data AS (

@@ -34,11 +34,11 @@ models:
     # Config indicated by + and applies to all files under models/example/
     staging:
       staging:
-        +materialized: table
+        +materialized: view
         +schema: staging
       curated:
         +materialized: table
         +schema: curated
     marts:
-      +materialized: view
+      +materialized: table
       +schema: marts

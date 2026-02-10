@@ -1,0 +1,18 @@
+version: 2
+
+models: 
+  - name: stg_game_events_logs
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+        
+
+
+  - name: stg_game_purchases_logs
+    columns:
+      - name: purchase_id
+        tests:
+          - not_null
+          - unique

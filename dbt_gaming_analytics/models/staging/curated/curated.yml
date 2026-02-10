@@ -1,0 +1,30 @@
+version: 2
+
+models: 
+  - name: cur_game_events_format
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+      - name: event_type
+        data_tests:
+          - accepted_values:
+              values:
+                - login
+                - add_to_cart
+                - sign_up
+                - page_view
+                - view_video
+                - purchase
+                - invalid_event_type
+                - logout
+      - name: event_device
+        data_tests:
+          - accepted_values:
+              values:
+                - invalid_device
+                - desktop
+                - mobile
+                - TV
+                - tablet

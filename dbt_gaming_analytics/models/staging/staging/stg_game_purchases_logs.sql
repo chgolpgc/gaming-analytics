@@ -30,7 +30,7 @@ WITH source AS (
         FROM {{source('game_logs','game_purchases_logs')}}
 
         {% if is_incremental() %}
-      WHERE purchase_datetime >= dateadd(DAY, -2, (SELECT MAX(purchase_datetime) FROM {{ this }}))
+      WHERE purchase_ingestion_timestamp >= dateadd(DAY, -2, (SELECT MAX(purchase_ingestion_timestamp) FROM {{ this }}))
         {% endif %}
 
 ),
