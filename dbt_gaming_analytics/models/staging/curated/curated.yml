@@ -26,5 +26,5 @@ models:
                 - invalid_device
                 - desktop
                 - mobile
-                - TV
+                - tv
                 - tablet
